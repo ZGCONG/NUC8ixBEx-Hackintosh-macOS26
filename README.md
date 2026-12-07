@@ -4,7 +4,7 @@
 2. 使用 Nvme M.2 接口转接卡使用白苹果无线网卡。
 
 ## 当前版本（Version）
-* OpenCore：1.0.7
+* OpenCore：1.0.8
 * 当前引导支持系统：macOS 26 Tahoe
 * ⚠️注意：升级 EFI 版本建议使用 Hackintool 或进入 OC 启动菜单执行 Reset Nvram（Reset NVRAM 为隐藏功能，可在 OpenCore 引导界面敲击一下空格，即可出现）
 
@@ -52,13 +52,32 @@
 
 
 ## 使用教程 (Using Tutorials)
-1. 使用本 EFI 进行 macOS 系统的安装。
-2. 安装系统进入桌面后，下载 [OCLP-Mod](https://github.com/laobamac/OCLP-Mod/releases) 进行驱动的安装（博通网卡驱动补丁及音频补丁）。
-3. 如需登陆 Apple ID，请手动摇三码放到 EFI/OC 的 config.plist 文件对应位置。
-4. 清空并重新排序网络设备，以便顺利使用 Apple ID 登录 App Store 及系统各项云服务，命令：sudo rm -rf /Library/Preferences/SystemConfiguration/NetworkInterfaces.plist*
-5. 开启任意来源，命令：sudo spctl --master-disable
+1. 使用本 EFI 进行引导 macOS 系统的安装
+2. 系统安装完毕后，将本 EFI 放到系统盘启动 EFI目录下
+3. 清空 NVRAM，重启电脑
+4. 如需登陆 Apple ID，请手动摇三码放到 EFI/OC 的 config.plist 文件对应位置
+5. 可选：如遇到 Apple ID 无法登录，可清空并重新排序网络设备后再次尝试，命令：sudo rm -rf /Library/Preferences/SystemConfiguration/NetworkInterfaces.plist*
+6. 可选：开启 macOS 安装任意来源的程序，命令：sudo spctl --master-disable
 
 ## 更新日志（Change Log）
+
+### 2026-12-07，本次更新内容：
+1. 基于 OpenCore 1.0.8 正式版进行制作
+2. 支持 macOS 26.0 到 macOS 26.7.3 正式版
+3. Kexts 驱动信息
+	- AppleALC（v1.9.8）
+	- BlueToolFixup（v2.7.2）
+	- CPUFriend（v1.3.0）
+	- FeatureUnlock（v1.1.8）
+	- IntelMausi（v1.0.8）
+	- Lilu（v1.7.2）
+	- RestrictEvents（v1.1.6）
+    - SimpleBCM（v1.2.1）
+    - SimpleHDA（v1.0.2）
+	- VirtualSMC（v1.3.8）
+	- WhateverGreen（v1.7.1）
+
+本次 EFI 的声卡与博通无线网卡驱动改由 OpenCore 直接注入（SimpleHDA / SimpleBCM），不再依赖 OCLP 根补丁。如果你之前使用的是 2026-05-09 版本 EFI，并且已经通过 OCLP 打过声卡、博通网卡补丁，请先打开 OCLP，进入 Post-Install Root Patch → Revert Root Patches，执行后重启。该操作会把系统还原到未打补丁的密封快照，已安装的声卡、博通网卡等补丁会一并移除。还原后到替换新 EFI 之前，声卡和 Wi-Fi 会暂时不可用，属正常现象。随后替换为本版 EFI 再开机即可。
 
 ### 2026-05-09，本次更新内容：
 1. 基于 OpenCore 1.0.7 正式版进行制作
